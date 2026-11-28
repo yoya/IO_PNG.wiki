@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" width="760" height="230" font-family="sans-serif" font-size="13">
+  <rect width="760" height="230" fill="#fff"/>
+  <text x="20" y="28" font-size="15" font-weight="bold" fill="#222">PNG ファイルの全体像 (test.png, 116 バイト)</text>
+  <g stroke="#333" stroke-width="1">
+    <rect x="20"  y="80" width="90"  height="50" fill="#e8e8e8"/>
+    <rect x="110" y="80" width="120" height="50" fill="#cfe3ff"/>
+    <rect x="230" y="80" width="100" height="50" fill="#d6f0d0"/>
+    <rect x="330" y="80" width="120" height="50" fill="#d6f0d0"/>
+    <rect x="450" y="80" width="160" height="50" fill="#ffe2b8"/>
+    <rect x="610" y="80" width="100" height="50" fill="#cfe3ff"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="65"  y="101">シグネチャ</text><text x="65" y="118">8 バイト</text>
+    <text x="170" y="101">IHDR</text><text x="170" y="118">幅・高さ・色</text>
+    <text x="280" y="101">gAMA</text><text x="280" y="118">ガンマ</text>
+    <text x="390" y="101">tEXt</text><text x="390" y="118">テキスト</text>
+    <text x="530" y="101">IDAT</text><text x="530" y="118">画素 (zlib 圧縮)</text>
+    <text x="660" y="101">IEND</text><text x="660" y="118">終わり</text>
+  </g>
+  <g fill="#666" font-size="11" text-anchor="middle">
+    <text x="20" y="146">0</text><text x="110" y="146">8</text><text x="230" y="146">33</text>
+    <text x="330" y="146">49</text><text x="450" y="146">74</text><text x="610" y="146">104</text><text x="710" y="146">116</text>
+  </g>
+  <g font-size="12" fill="#333">
+    <text x="110" y="68">必須 (先頭)</text>
+    <text x="230" y="68">補助チャンク (無くても画像は出る)</text>
+    <text x="450" y="68">必須 (画素)</text>
+    <text x="610" y="68">必須 (最後)</text>
+  </g>
+  <g font-size="12" fill="#333">
+    <rect x="20" y="170" width="14" height="14" fill="#cfe3ff" stroke="#333"/><text x="40" y="182">必須チャンク (critical)</text>
+    <rect x="200" y="170" width="14" height="14" fill="#d6f0d0" stroke="#333"/><text x="220" y="182">補助チャンク (ancillary)</text>
+    <rect x="390" y="170" width="14" height="14" fill="#ffe2b8" stroke="#333"/><text x="410" y="182">画像データ (IDAT は何個かに分けてもよい)</text>
+    <text x="20" y="212">シグネチャの後は「チャンク」の繰り返し。どのチャンクも 長さ・種類・中身・CRC の 4 つでできている</text>
+  </g>
+</svg>

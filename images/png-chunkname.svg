@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" font-family="sans-serif" font-size="12">
+  <rect width="760" height="250" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">チャンクの種類の名前: 各文字のビット 5 (大文字・小文字) に意味がある</text>
+  <g stroke="#333" stroke-width="1">
+    <rect x="40"  y="50" width="150" height="60" fill="#d6f0d0"/>
+    <rect x="210" y="50" width="150" height="60" fill="#cfe3ff"/>
+    <rect x="380" y="50" width="150" height="60" fill="#cfe3ff"/>
+    <rect x="550" y="50" width="150" height="60" fill="#d6f0d0"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="115" y="80" font-size="22" font-family="monospace">t</text><text x="115" y="100" font-family="monospace">0x74 = 0111 0100</text>
+    <text x="285" y="80" font-size="22" font-family="monospace">E</text><text x="285" y="100" font-family="monospace">0x45 = 0100 0101</text>
+    <text x="455" y="80" font-size="22" font-family="monospace">X</text><text x="455" y="100" font-family="monospace">0x58 = 0101 1000</text>
+    <text x="625" y="80" font-size="22" font-family="monospace">t</text><text x="625" y="100" font-family="monospace">0x74 = 0111 0100</text>
+  </g>
+  <g fill="#222" text-anchor="middle" font-size="12">
+    <text x="115" y="134" font-weight="bold">1 文字目: 補助か</text>
+    <text x="115" y="152">大文字 = 必須</text><text x="115" y="168">小文字 = 補助</text>
+    <text x="285" y="134" font-weight="bold">2 文字目: 私用か</text>
+    <text x="285" y="152">大文字 = 公開</text><text x="285" y="168">小文字 = 私用</text>
+    <text x="455" y="134" font-weight="bold">3 文字目: 予約</text>
+    <text x="455" y="152">大文字でなければ</text><text x="455" y="168">ならない</text>
+    <text x="625" y="134" font-weight="bold">4 文字目: 複写してよいか</text>
+    <text x="625" y="152">大文字 = 不可</text><text x="625" y="168">小文字 = してよい</text>
+  </g>
+  <g font-size="12" fill="#333">
+    <text x="20" y="206">ビット 5 (値 32) が 0 なら大文字、1 なら小文字。"tEXt" は 補助・公開・(予約は大文字)・複写してよい</text>
+    <text x="20" y="228">「複写してよい」は、画像を編集した道具が、知らないチャンクをそのまま残してよいかを表す</text>
+  </g>
+</svg>
