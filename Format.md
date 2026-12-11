@@ -214,6 +214,24 @@ PNG 第 3 版の標準チャンクは、画素本体のほか、色の解釈、�
 
 acTL / fcTL / fdAT は単独のチャンク一覧だけで意味が決まるのではなく、シーケンス番号と配置順がフレームの対応付けを決めます。fcTL の矩形はキャンバス全体より小さくでき、合成方法は前フレームを残すか背景色へ戻すか、ブレンド方法は上書きかアルファ合成かを指定します。先頭フレームを通常の IDAT に置く構成もあり、その場合 APNG 非対応ソフトでも静止画として表示できます。
 
+### 値の幅と特別な意味
+
+名前だけでは誤読しやすい要素の payload をまとめます。多バイト数値は PNG の規則どおりビッグエンディアンです。
+
+| チャンク | フィールド | 解釈上の注意 |
+|---|---|---|
+| bKGD | ColorType 0/4 は 2-byte grey、2/6 は 2-byte R/G/B、3 は 1-byte palette index | 低ビット深度でもサンプル欄は 2 バイト。サンプルの有効範囲を超える上位ビットは使わない。ユーザー指定など別の背景があればそちらを優先 |
+| hIST | PLTE の各項目に対応する 2-byte unsigned frequency | PLTE が必要で、項目数は PLTE の色数と一致。頻度は割合の近似値だが 0 はその色が使われていない意味 |
+| sBIT | ColorType に応じて各チャンネル 1 byte | 格納ビット深度へスケールする前の有効精度を示す。値は 1 以上で、その成分の sample depth 以下 |
+| cICP | primaries / transfer / matrix / full-range の各 1 byte | ITU-T H.273 の code point。PNG の色モデルは RGB なので matrix coefficients は 0。色チャンクの優先度が最も高い |
+| mDCV | RGB 原色の xy (12 bytes)、白色点 xy (4 bytes)、最大・最小輝度 (各 4 bytes) | chromaticity は格納値÷50000、輝度は格納値÷10000 cd/m²。マスタリング表示装置の静的情報で、画像の pixel 値そのものではない。使用時は基本色特性を示す cICP も必要 |
+| cLLI | MaxCLL と MaxFALL (各 4-byte unsigned integer) | 単位は cd/m² (nits)。各値 0 は未知または未計算を表す。フレームごとの値ではなくアニメーション全体のコンテンツ特性 |
+| acTL | num_frames と num_plays (各 4-byte unsigned integer) | フレーム数は fcTL の個数と一致し、0 は不可。再生回数 0 は無限ループ |
+| fcTL | sequence(4), width/height/x/y(各4), delay numerator/denominator(各2), dispose/blend(各1 byte) | フレーム矩形はキャンバス外へ出られない。delay denominator 0 は 100 として扱う。dispose は none/background/previous、blend は source/over |
+| fdAT | sequence number (4 bytes) + compressed frame data | sequence number は fcTL と fdAT の共有連番。データ部から 4-byte 番号を除いた部分をそのフレームの zlib stream として扱う |
+
+色空間を表すチャンクを複数含む場合、デコーダが理解する最上位の情報を使い、下位の情報は併用しません。PNG 第 3 版の優先順位は cICP、iCCP、sRGB、cHRM と gAMA の順です。アルファ値はガンマ補正の対象ではなく、full-range の不透明度です。
+
 ### チャンク名 4 文字の意味
 
 4 文字それぞれのビット 5 は独立した属性です。既存の図は 1 文字目と 4 文字目を示しています。残る 2 文字目と 3 文字目も予約規則を持ちます。
