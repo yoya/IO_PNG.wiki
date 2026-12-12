@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-family="sans-serif" font-size="12">
+  <rect width="640" height="400" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">Adam7: 8x8 の区画の各画素が送られるパス</text>
+  <rect x="40" y="50" width="38" height="38" fill="#f8d0d0" stroke="#333"/><text x="59" y="74" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">1</text>
+  <rect x="78" y="50" width="38" height="38" fill="#e3d6f5" stroke="#333"/><text x="97" y="74" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">6</text>
+  <rect x="116" y="50" width="38" height="38" fill="#d6f0d0" stroke="#333"/><text x="135" y="74" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">4</text>
+  <rect x="154" y="50" width="38" height="38" fill="#e3d6f5" stroke="#333"/><text x="173" y="74" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">6</text>
+  <rect x="192" y="50" width="38" height="38" fill="#fde3c0" stroke="#333"/><text x="211" y="74" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">2</text>
+  <rect x="230" y="50" width="38" height="38" fill="#e3d6f5" stroke="#333"/><text x="249" y="74" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">6</text>
+  <rect x="268" y="50" width="38" height="38" fill="#d6f0d0" stroke="#333"/><text x="287" y="74" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">4</text>
+  <rect x="306" y="50" width="38" height="38" fill="#e3d6f5" stroke="#333"/><text x="325" y="74" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">6</text>
+  <rect x="40" y="88" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="59" y="112" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <rect x="78" y="88" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="97" y="112" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <rect x="116" y="88" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="135" y="112" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <rect x="154" y="88" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="173" y="112" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <rect x="192" y="88" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="211" y="112" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <rect x="230" y="88" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="249" y="112" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <rect x="268" y="88" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="287" y="112" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <rect x="306" y="88" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="325" y="112" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <rect x="40" y="126" width="38" height="38" fill="#cfe3ff" stroke="#333"/><text x="59" y="150" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">5</text>
+  <rect x="78" y="126" width="38" height="38" fill="#e3d6f5" stroke="#333"/><text x="97" y="150" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">6</text>
+  <rect x="116" y="126" width="38" height="38" fill="#cfe3ff" stroke="#333"/><text x="135" y="150" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">5</text>
+  <rect x="154" y="126" width="38" height="38" fill="#e3d6f5" stroke="#333"/><text x="173" y="150" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">6</text>
+  <rect x="192" y="126" width="38" height="38" fill="#cfe3ff" stroke="#333"/><text x="211" y="150" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">5</text>
+  <rect x="230" y="126" width="38" height="38" fill="#e3d6f5" stroke="#333"/><text x="249" y="150" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">6</text>
+  <rect x="268" y="126" width="38" height="38" fill="#cfe3ff" stroke="#333"/><text x="287" y="150" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">5</text>
+  <rect x="306" y="126" width="38" height="38" fill="#e3d6f5" stroke="#333"/><text x="325" y="150" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">6</text>
+  <rect x="40" y="164" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="59" y="188" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <rect x="78" y="164" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="97" y="188" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <rect x="116" y="164" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="135" y="188" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <rect x="154" y="164" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="173" y="188" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <rect x="192" y="164" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="211" y="188" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <rect x="230" y="164" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="249" y="188" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <rect x="268" y="164" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="287" y="188" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <rect x="306" y="164" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="325" y="188" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <rect x="40" y="202" width="38" height="38" fill="#fff2b0" stroke="#333"/><text x="59" y="226" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">3</text>
+  <rect x="78" y="202" width="38" height="38" fill="#e3d6f5" stroke="#333"/><text x="97" y="226" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">6</text>
+  <rect x="116" y="202" width="38" height="38" fill="#d6f0d0" stroke="#333"/><text x="135" y="226" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">4</text>
+  <rect x="154" y="202" width="38" height="38" fill="#e3d6f5" stroke="#333"/><text x="173" y="226" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">6</text>
+  <rect x="192" y="202" width="38" height="38" fill="#fff2b0" stroke="#333"/><text x="211" y="226" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">3</text>
+  <rect x="230" y="202" width="38" height="38" fill="#e3d6f5" stroke="#333"/><text x="249" y="226" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">6</text>
+  <rect x="268" y="202" width="38" height="38" fill="#d6f0d0" stroke="#333"/><text x="287" y="226" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">4</text>
+  <rect x="306" y="202" width="38" height="38" fill="#e3d6f5" stroke="#333"/><text x="325" y="226" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">6</text>
+  <rect x="40" y="240" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="59" y="264" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <rect x="78" y="240" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="97" y="264" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <rect x="116" y="240" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="135" y="264" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <rect x="154" y="240" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="173" y="264" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <rect x="192" y="240" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="211" y="264" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <rect x="230" y="240" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="249" y="264" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <rect x="268" y="240" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="287" y="264" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <rect x="306" y="240" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="325" y="264" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <rect x="40" y="278" width="38" height="38" fill="#cfe3ff" stroke="#333"/><text x="59" y="302" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">5</text>
+  <rect x="78" y="278" width="38" height="38" fill="#e3d6f5" stroke="#333"/><text x="97" y="302" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">6</text>
+  <rect x="116" y="278" width="38" height="38" fill="#cfe3ff" stroke="#333"/><text x="135" y="302" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">5</text>
+  <rect x="154" y="278" width="38" height="38" fill="#e3d6f5" stroke="#333"/><text x="173" y="302" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">6</text>
+  <rect x="192" y="278" width="38" height="38" fill="#cfe3ff" stroke="#333"/><text x="211" y="302" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">5</text>
+  <rect x="230" y="278" width="38" height="38" fill="#e3d6f5" stroke="#333"/><text x="249" y="302" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">6</text>
+  <rect x="268" y="278" width="38" height="38" fill="#cfe3ff" stroke="#333"/><text x="287" y="302" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">5</text>
+  <rect x="306" y="278" width="38" height="38" fill="#e3d6f5" stroke="#333"/><text x="325" y="302" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">6</text>
+  <rect x="40" y="316" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="59" y="340" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <rect x="78" y="316" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="97" y="340" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <rect x="116" y="316" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="135" y="340" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <rect x="154" y="316" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="173" y="340" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <rect x="192" y="316" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="211" y="340" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <rect x="230" y="316" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="249" y="340" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <rect x="268" y="316" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="287" y="340" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <rect x="306" y="316" width="38" height="38" fill="#eeeeee" stroke="#333"/><text x="325" y="340" text-anchor="middle" font-family="monospace" font-size="15" fill="#222">7</text>
+  <text x="390" y="62" font-weight="bold" fill="#222">パス  区画あたりの画素数</text>
+  <rect x="390" y="88" width="22" height="22" fill="#f8d0d0" stroke="#333"/><text x="401" y="104" text-anchor="middle" font-family="monospace" fill="#222">1</text><text x="430" y="104" fill="#222">1 画素</text>
+  <rect x="390" y="118" width="22" height="22" fill="#fde3c0" stroke="#333"/><text x="401" y="134" text-anchor="middle" font-family="monospace" fill="#222">2</text><text x="430" y="134" fill="#222">1 画素</text>
+  <rect x="390" y="148" width="22" height="22" fill="#fff2b0" stroke="#333"/><text x="401" y="164" text-anchor="middle" font-family="monospace" fill="#222">3</text><text x="430" y="164" fill="#222">2 画素</text>
+  <rect x="390" y="178" width="22" height="22" fill="#d6f0d0" stroke="#333"/><text x="401" y="194" text-anchor="middle" font-family="monospace" fill="#222">4</text><text x="430" y="194" fill="#222">4 画素</text>
+  <rect x="390" y="208" width="22" height="22" fill="#cfe3ff" stroke="#333"/><text x="401" y="224" text-anchor="middle" font-family="monospace" fill="#222">5</text><text x="430" y="224" fill="#222">8 画素</text>
+  <rect x="390" y="238" width="22" height="22" fill="#e3d6f5" stroke="#333"/><text x="401" y="254" text-anchor="middle" font-family="monospace" fill="#222">6</text><text x="430" y="254" fill="#222">16 画素</text>
+  <rect x="390" y="268" width="22" height="22" fill="#eeeeee" stroke="#333"/><text x="401" y="284" text-anchor="middle" font-family="monospace" fill="#222">7</text><text x="430" y="284" fill="#222">32 画素</text>
+  <text x="20" y="380" fill="#333">パス 1〜7 の順に縮小画像を送る。パスごとに行のフィルタがかかり、画素の無いパスは何も出さない</text>
+</svg>

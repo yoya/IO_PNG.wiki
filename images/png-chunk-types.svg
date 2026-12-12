@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" width="800" height="470" font-family="sans-serif" font-size="12">
+  <rect width="800" height="470" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">チャンクの種類の分類 (39 種類)</text>
+  <g stroke="#333" stroke-width="1">
+    <rect x="20" y="44" width="370" height="270" fill="#f4f8ff"/>
+    <rect x="410" y="44" width="370" height="120" fill="#fff8e8"/>
+    <rect x="410" y="176" width="370" height="78" fill="#eef8ec"/>
+    <rect x="410" y="266" width="370" height="48" fill="#f5eefa"/>
+  </g>
+  <g fill="#222" font-weight="bold">
+    <text x="32" y="64">PNG 第 3 版の本文 (25)</text>
+    <text x="422" y="64">拡張文書 1.6.1 (9)</text>
+    <text x="422" y="196">JNG 1.0 (4)</text>
+    <text x="422" y="286">登録されていない私用 (1)</text>
+  </g>
+  <g fill="#222">
+    <text x="32" y="88">必須</text>
+    <text x="32" y="122">色の解釈</text>
+    <text x="32" y="156">HDR</text>
+    <text x="32" y="190">透明・表示補助</text>
+    <text x="32" y="224">テキスト</text>
+    <text x="32" y="258">その他</text>
+    <text x="32" y="292">アニメーション</text>
+  </g>
+  <g font-family="monospace" font-size="13" fill="#222">
+    <text x="140" y="88">IHDR PLTE IDAT IEND</text>
+    <text x="140" y="122">cHRM gAMA iCCP sRGB sBIT</text>
+    <text x="140" y="156">cICP mDCV cLLI</text>
+    <text x="140" y="190">tRNS bKGD hIST sPLT</text>
+    <text x="140" y="224">tEXt zTXt iTXt</text>
+    <text x="140" y="258">pHYs tIME eXIf</text>
+    <text x="140" y="292">acTL fcTL fdAT</text>
+    <text x="422" y="90">oFFs pCAL sCAL sTER</text>
+    <text x="422" y="114">gIFg gIFx gIFt (廃止)</text>
+    <text x="422" y="138">dSIG fRAc</text>
+    <text x="422" y="222">JHDR JDAT JDAA JSEP</text>
+    <text x="422" y="306">iDOT (Apple)</text>
+  </g>
+  <g fill="#555" font-size="11">
+    <text x="422" y="156">fRAc は名前だけ登録、dSIG は別文書で定義</text>
+    <text x="422" y="244">IDAT と IEND は PNG と共通。シグネチャ 8b 4a 4e 47</text>
+  </g>
+  <g font-size="12" fill="#333">
+    <text x="20" y="346">名前の大文字・小文字: 1 文字目 必須/補助、2 文字目 公開/私用、3 文字目 予約 (大文字)、4 文字目 複写不可/可</text>
+    <text x="20" y="370">acTL・fcTL・fdAT は 2 文字目が小文字 (私用の綴り) のまま標準になった</text>
+    <text x="20" y="394">本文の 25 種類のうち複写可 (4 文字目が小文字) は tEXt zTXt iTXt pHYs eXIf の 5 つ</text>
+    <text x="20" y="418">MNG (シグネチャ 8a 4d 4e 47) の MHDR, LOOP などは別の形式のチャンク。IO_PNG は受け付けない</text>
+    <text x="20" y="442">IO_PNG が値に直すもの: IHDR gAMA cHRM pHYs iDOT。ほかはバイト列のまま</text>
+  </g>
+</svg>
