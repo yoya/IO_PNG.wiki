@@ -62,7 +62,7 @@ JNG (PNG の仲間で、JPEG を中に入れる形式) のシグネチャは `8b
 
 - **長さ**は中身だけの長さです。長さ・種類・CRC の 12 バイトは含みません。
 - **種類**は 4 文字の英字です。大文字か小文字かに意味があります (レベル 3)。
-- **CRC** は、種類と中身から計算した CRC-32 です (zlib や ZIP と同じ CRC-32)。
+- **CRC** は、種類と中身から計算した CRC-32 です (ZIP や gzip と同じ CRC-32。zlib ライブラリの `crc32()` で計算できます)。IDAT の中の zlib ストリーム末尾にあるチェックサムは Adler-32 で、別のものです。
 
 ## 数はビッグエンディアン
 
@@ -216,19 +216,19 @@ acTL / fcTL / fdAT は単独のチャンク一覧だけで意味が決まるの�
 
 ### 値の幅と特別な意味
 
-名前だけでは誤読しやすい要素の payload をまとめます。多バイト数値は PNG の規則どおりビッグエンディアンです。
+名前だけでは誤読しやすいペイロードをまとめます。多バイト数値は PNG の規則どおりビッグエンディアンです。
 
 | チャンク | フィールド | 解釈上の注意 |
 |---|---|---|
-| bKGD | ColorType 0/4 は 2-byte grey、2/6 は 2-byte R/G/B、3 は 1-byte palette index | 低ビット深度でもサンプル欄は 2 バイト。サンプルの有効範囲を超える上位ビットは使わない。ユーザー指定など別の背景があればそちらを優先 |
-| hIST | PLTE の各項目に対応する 2-byte unsigned frequency | PLTE が必要で、項目数は PLTE の色数と一致。頻度は割合の近似値だが 0 はその色が使われていない意味 |
-| sBIT | ColorType に応じて各チャンネル 1 byte | 格納ビット深度へスケールする前の有効精度を示す。値は 1 以上で、その成分の sample depth 以下 |
-| cICP | primaries / transfer / matrix / full-range の各 1 byte | ITU-T H.273 の code point。PNG の色モデルは RGB なので matrix coefficients は 0。色チャンクの優先度が最も高い |
-| mDCV | RGB 原色の xy (12 bytes)、白色点 xy (4 bytes)、最大・最小輝度 (各 4 bytes) | chromaticity は格納値÷50000、輝度は格納値÷10000 cd/m²。マスタリング表示装置の静的情報で、画像の pixel 値そのものではない。使用時は基本色特性を示す cICP も必要 |
-| cLLI | MaxCLL と MaxFALL (各 4-byte unsigned integer) | 格納値を 10000 で割ると cd/m² (nits)。各値 0 は未知または未計算を表す。フレームごとの値ではなくアニメーション全体のコンテンツ特性 |
-| acTL | num_frames と num_plays (各 4-byte unsigned integer) | フレーム数は fcTL の個数と一致し、0 は不可。再生回数 0 は無限ループ |
-| fcTL | sequence(4), width/height/x/y(各4), delay numerator/denominator(各2), dispose/blend(各1 byte) | フレーム矩形はキャンバス外へ出られない。delay denominator 0 は 100 として扱う。dispose は none/background/previous、blend は source/over |
-| fdAT | sequence number (4 bytes) + compressed frame data | sequence number は fcTL と fdAT の共有連番。データ部から 4-byte 番号を除いた部分をそのフレームの zlib stream として扱う |
+| bKGD | ColorType 0/4 は 2 バイトのグレー値、2/6 は 2 バイトずつの R/G/B、3 は 1 バイトのパレット番号 | ビット深度が低くても値の欄は 2 バイト。ビット深度を超える上位ビットは使わない。ユーザーが指定した背景などがあればそちらを優先する |
+| hIST | PLTE の各項目に対応する 2 バイト符号なしの頻度 | PLTE が必要で、項目数は PLTE の色数と同じ。頻度は近似値だが、0 はその色が使われていないことを表す |
+| sBIT | ColorType に応じて各チャンネル 1 バイト | 格納するビット深度に引き伸ばす前の有効ビット数。値は 1 以上で、その成分のサンプル深度 (sample depth) 以下 |
+| cICP | 原色 (primaries)、伝達関数 (transfer)、行列係数 (matrix)、フルレンジのフラグの各 1 バイト | ITU-T H.273 の符号値 (code point)。PNG の色モデルは RGB なので行列係数は 0。色のチャンクの中で優先度がいちばん高い |
+| mDCV | RGB 原色の xy (12 バイト)、白色点 xy (4 バイト)、最大・最小輝度 (各 4 バイト) | 色度は格納値 ÷ 50000、輝度は格納値 ÷ 10000 cd/m²。マスタリング表示装置の静的な情報で、画素値ではない。使うときは cICP も置く |
+| cLLI | MaxCLL と MaxFALL (各 4 バイト符号なし整数) | 格納値を 10000 で割ると cd/m² (nit)。0 は不明または未計算。フレームごとではなく、アニメーション全体の値 |
+| acTL | num_frames と num_plays (各 4 バイト符号なし整数) | フレーム数は fcTL の個数と同じで、0 は不可。再生回数 0 は無限ループ |
+| fcTL | sequence_number (4)、width / height / x_offset / y_offset (各 4)、delay_num / delay_den (各 2)、dispose_op / blend_op (各 1) | フレームの矩形はキャンバスの外に出られない。delay_den が 0 なら 100 として扱う。dispose_op は NONE / BACKGROUND / PREVIOUS、blend_op は SOURCE / OVER |
+| fdAT | シーケンス番号 (4 バイト) と圧縮したフレームのデータ | シーケンス番号は fcTL と fdAT で共有の連番。中身から先頭 4 バイトを除いた部分を、そのフレームの zlib ストリームとして扱う |
 
 色空間を表すチャンクを複数含む場合、デコーダが理解する最上位の情報を使い、下位の情報は併用しません。PNG 第 3 版の優先順位は cICP、iCCP、sRGB、cHRM と gAMA の順です。アルファ値はガンマ補正の対象ではなく、full-range の不透明度です。
 
@@ -236,13 +236,13 @@ acTL / fcTL / fdAT は単独のチャンク一覧だけで意味が決まるの�
 
 4 文字それぞれのビット 5 は独立した属性です。2 文字目は登録区分、3 文字目は予約ビットです。
 
-**標準なのに小文字の `c`。** `acTL` の 2 文字目は小文字なので、ビットだけ読めば private になる。それでも `acTL` は PNG 第 3 版の標準チャンクである。APNG が既にこの綴りで広く使われていたため、標準化に際して既存のデコーダとファイルがそのまま通る名前を採用した。`fcTL` と `fdAT` にも同じ事情がある。[W3C の各チャンクに付いた互換性の注記](https://www.w3.org/TR/png-3/#animation-information)
+`acTL` の 2 文字目は小文字なので、ビットだけ読めば私用 (private) になります。それでも `acTL` は PNG 第 3 版の標準チャンクです。APNG がこの綴りで広く使われていたため、標準化のときに、既存のデコーダとファイルがそのまま通る名前を残しました。`fcTL` と `fdAT` も同じです。[W3C の各チャンクに付いた互換性の注記](https://www.w3.org/TR/png-3/#animation-information)
 
 | 位置 | 大文字 | 小文字 |
 |---|---|---|
 | 1 文字目 | critical: 理解できない場合は画像を正しく解釈できない | ancillary: 未知なら読み飛ばしてよい |
 | 2 文字目 | public: 公開仕様のチャンク名 | private: 私用チャンク名 |
-| 3 文字目 | 予約ビットが 0 (標準形) | 予約値。将来互換性のため現行仕様では使わない |
+| 3 文字目 | 予約ビットが 0。今の仕様ではこちらだけ | 予約ビットが 1。今の版の PNG に適合しない |
 | 4 文字目 | unsafe-to-copy: 画像編集時に無条件で複写しない | safe-to-copy: 画素データを編集しても複写可能 |
 
 色プロファイルを削ると表示色が変わることがあります。eXIf を削ると、その中の撮影情報も失われます。
@@ -345,9 +345,9 @@ PNG を読むプログラムでは、次の点に気を付けます。
 
 ## 静止画ビューアと APNG プレーヤーで先頭画像が違う場合
 
-APNG の `IDAT` は静止画として開いたときのデフォルト画像を格納する。これがアニメーションにも参加するかは、最初の `fcTL` の位置で決まる。`fcTL` が `IDAT` に先行すれば、デフォルト画像が第 1 フレームになる。逆順なら `IDAT` はポスター画像になり、アニメーションは最初の `fdAT` の画素から始まる。静止画ビューアと動画ビューアで冒頭の絵が違っても、ファイルは仕様どおりに組める。
+APNG の `IDAT` には、静止画として開いたときのデフォルト画像が入ります。これがアニメーションにも使われるかは、最初の `fcTL` の位置で決まります。`fcTL` が `IDAT` より前なら、デフォルト画像が第 1 フレームになります。後ろなら `IDAT` はポスター画像になり、アニメーションは最初の `fdAT` の画素から始まります。静止画ビューアとアニメーション対応のビューアで最初の絵が違っても、仕様どおりのファイルです。
 
-`dispose_op=BACKGROUND` では表示時間が過ぎたフレーム矩形を透明な黒にクリアする。`bKGD` の推奨背景色で塗る動作とは別。`PREVIOUS` なら描く直前の矩形を復元する。これは表示側の合成規則で、IO_PNG が返す各チャンクのデータからフレームを描画するには合成処理が要る。[PNG 第 3 版 §11.3.6](https://www.w3.org/TR/png-3/#animation-information)
+`dispose_op=BACKGROUND` では、表示時間が過ぎたフレームの矩形を透明な黒でクリアします。`bKGD` の推奨背景色で塗るのとは別です。`PREVIOUS` なら描く直前の矩形の内容に戻します。どちらも表示側の合成の決まりで、IO_PNG が返すチャンクのデータからフレームを描くには、この合成を自分で実装します。[PNG 第 3 版 §11.3.6](https://www.w3.org/TR/png-3/#animation-information)
 
 ```mermaid
 flowchart TD
