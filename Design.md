@@ -46,7 +46,7 @@ ColorType は 0: GRAY, 2: RGB, 3: PALETTE, 4: GRAY_ALPHA, 6: RGB_ALPHA です。
 
 ## parse / build の流れ
 
-- `parse()` はシグネチャを確かめたあと、長さ・種類・中身・CRC を順に読み、上の表のチャンクを値に直して `_chunkList` に積みます。IEND を読むか、データが 8 バイト未満になると終わります。
+- `parse()` は `_chunkList` を空にし、シグネチャを確かめたあと、長さ・種類・中身・CRC を順に読み、上の表のチャンクを値に直して `_chunkList` に積みます。IEND を読むか、データが 8 バイト未満になると終わります。
 - `build()` は、シグネチャを書いたあと、値に直したチャンクを値から作り直し、それ以外は `Data` をそのまま書きます。長さと CRC はすべて計算し直します。
 - 編集していなければ、`parse()` → `build()` で元と同じバイト列になります。gAMA と cHRM は 100000 倍して丸めて書くので、値に直しても元の整数に戻ります。
 
@@ -65,12 +65,14 @@ ColorType は 0: GRAY, 2: RGB, 3: PALETTE, 4: GRAY_ALPHA, 6: RGB_ALPHA です。
   - 簡易表示では、`Data` が配列ならその値を `,` で並べ、数値ならその値を、表示できる文字だけの文字列なら長さを括弧に入れて出します。
   - 詳細表示では、IHDR・gAMA・cHRM・pHYs を値で、PLTE を RGB で、tRNS を ColorType に合わせた単位 (GRAY は 2 バイト、RGB は 6 バイト、それ以外は 1 バイト) で、iCCP をプロファイル名と展開した ICC プロファイルの先頭 32 バイトで表示します。それ以外は先頭 16 バイトの 16 進ダンプです。
   - IEND の位置で、全 IDAT をつないで zlib 展開したデータ (各行の先頭にフィルタ種別のバイトが付いたもの) を、全部 16 進ダンプします。
-- `hexdump` が真なら、各チャンクの元のバイト列も 16 進ダンプします。
+- `hexdump` が真なら、各チャンクの元のバイト列も 16 進ダンプします。`_offset` と `_length` の無いチャンク (`refilter()` や `changeFilter()` で作り直した IDAT など) は出しません。
 
 ## フィルタ種別
 
-`dumpFilter()` と `changeFilter()` は、IHDR から 1 行のバイト数 (`1 + ceil(Width × 成分数 × BitDepth / 8)`) を求め、展開した IDAT の各行の先頭のバイトを読み書きします。
-`changeFilter()` は、書き換えたデータを圧縮し直して 1 つの IDAT にし、元の IDAT をすべて消して IEND の手前に入れます。
+`dumpFilter()` は、IHDR からパスごとの行数と 1 行のバイト数 (`1 + ceil(パスの幅 × 成分数 × BitDepth / 8)`) を求め、展開した IDAT の各行の先頭のバイトを読みます。インターレースが無ければ画像全体が 1 つのパスで、Adam7 なら画素のあるパスを順に読みます。行が途中で切れていると例外です。
+`changeFilter()` は Adam7 を考慮せず、IHDR の幅で 1 行のバイト数 (`1 + ceil(Width × 成分数 × BitDepth / 8)`) を求め、Height 行ぶんの先頭のバイトを書き換えます。書き換えたデータを圧縮し直して 1 つの IDAT にし、元の IDAT をすべて消して IEND の手前に入れます。
+`refilter()` は、`dumpFilter()` と同じくパスごとに行を区切り、各行を元のフィルタで戻してから、指定したフィルタをかけ直します。パスの最初の行は、前の行をすべて 0 として計算します。結果を圧縮し直して 1 つの IDAT にして最初の IDAT の位置に置き、残りの IDAT と、古い位置を指す iDOT を消します。
+フィルタが 0〜4 の整数でないとき、IHDR が無いか Compression・Filter が 0 でないとき、Interlace が 0, 1 以外のとき、展開した長さが IHDR から求めた長さと違うときは例外です。
 
 ## チャンクの削除
 
@@ -78,11 +80,12 @@ ColorType は 0: GRAY, 2: RGB, 3: PALETTE, 4: GRAY_ALPHA, 6: RGB_ALPHA です。
 
 # 既知の制限
 
-- `changeFilter()` (`pngfilter.php -n`) は各行のフィルタ種別のバイトを書き換えるだけで、画素を再フィルタしません。画像が変わります。インターレースも考慮しません (`dumpFilter()` も同じ)。
+- `changeFilter()` (`pngfilter.php -n`) は各行のフィルタ種別のバイトを書き換えるだけで、画素を再フィルタしません。画像が変わります。インターレースも考慮しません。画素を保つには `refilter()` (`pngfilter.php -r`) を使います。
+- `refilter()` は IDAT だけを扱い、APNG の fdAT は変えません。
 - 詳細表示の `dump()` は、IDAT が無いと `gzuncompress(): data error` の Warning を出します。pHYs の UnitSpec が 0, 1 以外だと Undefined array key の Warning を出します。
 - 詳細表示の `dump()` は、展開した画素列を全部 16 進ダンプするので、大きな画像では出力が大きくなります。
 - IHDR の表示で Interlace が `Interlate:` と書かれます。
 - `pngaddchunk.php` は、同じ種類のチャンクが既にあっても追加します。追加・差し替えのサンプルが扱うのは iCCP と gAMA だけです。
 - `pngaddchunk.php` が追加する iCCP のプロファイル名は `icc` 固定です。
-- `pngdump.php` と `pngfilter.php` は、`parse()` の例外を表示したあとも処理を続けます。
+- `pngdump.php` は、`parse()` の例外を表示したあとも処理を続けます。
 - iDOT は Apple 独自のチャンクで公開された仕様が無いため、キーの名前と意味は仕様で確かめられていません。

@@ -372,7 +372,7 @@ zlib と deflate の中身は [IO_Zlib の Format](https://github.com/yoya/IO_Zl
 
 幅か高さが 5 画素未満だと、画素が 1 つも無いパスができます。そのパスは行もフィルタのバイトも出しません。`tests/data/grayalpha.png` (1x1、Adam7) の展開後のデータは `03 12 34 ff ff` の 5 バイトで、パス 1 の 1 行 (フィルタ 3 と、グレー + アルファ 16 ビットの 4 バイト) だけです。
 
-`sample/pngfilter.php` の `dumpFilter()` と `changeFilter()` は Adam7 を考慮せず、展開したデータを IHDR の幅の行として区切ります ([[設計|Design]] の「既知の制限」)。
+`sample/pngfilter.php` の `dumpFilter()` と `refilter()` (`-r`) は、パスごとに行を区切ります。`changeFilter()` (`-n`) は Adam7 を考慮せず、展開したデータを IHDR の幅の行として区切ります ([[設計|Design]] の「既知の制限」)。
 
 > **うんちく: Adam7 と Paeth の名前**
 > Adam7 は考案者の Adam M. Costello の名前から付きました。Paeth フィルタは Alan W. Paeth が Graphics Gems II (1991) に書いた手法によります。PNG の Paeth は、距離が等しいときの選び方が Paeth の原論文と違い、仕様はこの順を変えてはならないとしています (RFC 2083 6.6 節)。

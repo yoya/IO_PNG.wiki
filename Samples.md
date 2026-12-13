@@ -16,7 +16,7 @@ PNG を出力するものは、結果を標準出力に書くのでリダイレ�
 | `pngreplacechunk.php` | `-f <png> [-t <種類> -d <データ>]` | チャンクの中身を差し替える。iCCP と gAMA のみ。`-t` を省くと一覧 |
 | `pngcrc.php` | `-f <png> [-c]` | 各チャンクの CRC を確かめる。`-c` で CRC を直した PNG を出力する |
 | `pngrebuild.php` | `-f <png>` | parse して、そのまま build する |
-| `pngfilter.php` | `-f <png> [-s] [-n <filter>]` | 各行のフィルタ種別を表示する。`-s` で集計、`-n` で種別を書き換えた PNG を出力する (画素は再フィルタしない) |
+| `pngfilter.php` | `-f <png> [-s] [-n <filter> \| -r <filter>]` | 各行のフィルタ種別を表示する (Adam7 ならパスの順)。`-s` で集計、`-n` で種別を書き換えた PNG を出力する (画素は再フィルタしない)、`-r` で画素を保ってフィルタをかけ直した PNG を出力する |
 | `pngextract.php` | `-f <file> -p <prefix>` | ファイル中の PNG シグネチャを探し、見つけた PNG を `<prefix>NNNN.png` に書き出す |
 
 ## pngdump.php
@@ -105,7 +105,10 @@ broken.png[1] gAMA crc:16539909 => 201089285
 3:1
 4:0
 % php sample/pngfilter.php -f input.png -n 0 > f0.png
+% php sample/pngfilter.php -f input.png -r 4 > f4.png
 ```
+
+`-n` は種別のバイトだけを書き換えるので画像が変わります。`-r` は画素を保ちます。エラーのときは、メッセージを標準エラーに出して終了コード 1 で終わります。
 
 ## 埋め込まれた PNG の取り出し
 
